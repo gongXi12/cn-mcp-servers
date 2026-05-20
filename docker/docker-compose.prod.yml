@@ -1,0 +1,216 @@
+version: '3.8'
+
+services:
+  # 飞书 MCP Server
+  feishu:
+    build:
+      context: ../packages/feishu
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-feishu-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - feishu-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # 钉钉 MCP Server
+  dingtalk:
+    build:
+      context: ../packages/dingtalk
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-dingtalk-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - dingtalk-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # 企业微信 MCP Server
+  wechat-work:
+    build:
+      context: ../packages/wechat-work
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-wechat-work-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - wechat-work-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # Notion MCP Server
+  notion:
+    build:
+      context: ../packages/notion
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-notion-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - notion-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # GitHub MCP Server
+  github:
+    build:
+      context: ../packages/github
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-github-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - github-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # GitLab MCP Server
+  gitlab:
+    build:
+      context: ../packages/gitlab
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-gitlab-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - gitlab-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # MySQL MCP Server
+  mysql:
+    build:
+      context: ../packages/mysql
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-mysql-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - mysql-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # PostgreSQL MCP Server
+  postgresql:
+    build:
+      context: ../packages/postgresql
+      dockerfile: Dockerfile
+      target: production
+    container_name: cn-mcp-postgresql-prod
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - postgresql-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+volumes:
+  feishu-logs:
+  dingtalk-logs:
+  wechat-work-logs:
+  notion-logs:
+  github-logs:
+  gitlab-logs:
+  mysql-logs:
+  postgresql-logs:
+
+networks:
+  cn-mcp-network:
+    driver: bridge

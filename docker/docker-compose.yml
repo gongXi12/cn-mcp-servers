@@ -1,0 +1,192 @@
+version: '3.8'
+
+services:
+  # 飞书 MCP Server
+  feishu:
+    build:
+      context: ../packages/feishu
+      dockerfile: Dockerfile
+    container_name: cn-mcp-feishu
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - feishu-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  # 钉钉 MCP Server
+  dingtalk:
+    build:
+      context: ../packages/dingtalk
+      dockerfile: Dockerfile
+    container_name: cn-mcp-dingtalk
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - dingtalk-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  # 企业微信 MCP Server
+  wechat-work:
+    build:
+      context: ../packages/wechat-work
+      dockerfile: Dockerfile
+    container_name: cn-mcp-wechat-work
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - wechat-work-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  # Notion MCP Server
+  notion:
+    build:
+      context: ../packages/notion
+      dockerfile: Dockerfile
+    container_name: cn-mcp-notion
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - notion-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  # GitHub MCP Server
+  github:
+    build:
+      context: ../packages/github
+      dockerfile: Dockerfile
+    container_name: cn-mcp-github
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - github-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  # GitLab MCP Server
+  gitlab:
+    build:
+      context: ../packages/gitlab
+      dockerfile: Dockerfile
+    container_name: cn-mcp-gitlab
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - gitlab-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  # MySQL MCP Server
+  mysql:
+    build:
+      context: ../packages/mysql
+      dockerfile: Dockerfile
+    container_name: cn-mcp-mysql
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - mysql-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+  # PostgreSQL MCP Server
+  postgresql:
+    build:
+      context: ../packages/postgresql
+      dockerfile: Dockerfile
+    container_name: cn-mcp-postgresql
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - postgresql-logs:/app/logs
+    networks:
+      - cn-mcp-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+volumes:
+  feishu-logs:
+  dingtalk-logs:
+  wechat-work-logs:
+  notion-logs:
+  github-logs:
+  gitlab-logs:
+  mysql-logs:
+  postgresql-logs:
+
+networks:
+  cn-mcp-network:
+    driver: bridge

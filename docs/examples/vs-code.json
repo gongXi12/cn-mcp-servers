@@ -1,0 +1,77 @@
+{
+  "mcp": {
+    "servers": {
+      "feishu": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/feishu/dist/index.js"],
+        "env": {
+          "FEISHU_APP_ID": "your_app_id",
+          "FEISHU_APP_SECRET": "your_app_secret",
+          "FEISHU_REDIRECT_URI": "http://localhost:3000/callback"
+        }
+      },
+      "dingtalk": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/dingtalk/dist/index.js"],
+        "env": {
+          "DINGTALK_APP_KEY": "your_app_key",
+          "DINGTALK_APP_SECRET": "your_app_secret",
+          "DINGTALK_REDIRECT_URI": "http://localhost:3000/callback"
+        }
+      },
+      "wechat-work": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/wechat-work/dist/index.js"],
+        "env": {
+          "WECHAT_WORK_CORP_ID": "your_corp_id",
+          "WECHAT_WORK_AGENT_ID": "your_agent_id",
+          "WECHAT_WORK_SECRET": "your_secret",
+          "WECHAT_WORK_REDIRECT_URI": "http://localhost:3000/callback"
+        }
+      },
+      "notion": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/notion/dist/index.js"],
+        "env": {
+          "NOTION_API_KEY": "your_notion_api_key"
+        }
+      },
+      "github": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/github/dist/index.js"],
+        "env": {
+          "GITHUB_TOKEN": "your_github_token"
+        }
+      },
+      "gitlab": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/gitlab/dist/index.js"],
+        "env": {
+          "GITLAB_TOKEN": "your_gitlab_token"
+        }
+      },
+      "mysql": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/mysql/dist/index.js"],
+        "env": {
+          "MYSQL_HOST": "localhost",
+          "MYSQL_PORT": "3306",
+          "MYSQL_USER": "root",
+          "MYSQL_PASSWORD": "your_password",
+          "MYSQL_DATABASE": "your_database"
+        }
+      },
+      "postgresql": {
+        "command": "node",
+        "args": ["/path/to/cn-mcp-servers/packages/postgresql/dist/index.js"],
+        "env": {
+          "POSTGRES_HOST": "localhost",
+          "POSTGRES_PORT": "5432",
+          "POSTGRES_USER": "postgres",
+          "POSTGRES_PASSWORD": "your_password",
+          "POSTGRES_DATABASE": "your_database"
+        }
+      }
+    }
+  }
+}

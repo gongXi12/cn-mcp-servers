@@ -1,0 +1,24 @@
+# packages/mysql/.dockerignore
+node_modules
+npm-debug.log
+dist
+.env
+.env.local
+.env.*.local
+coverage
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+docker-compose*.yml
+src
+tests
+*.test.ts
+*.spec.ts
+.github
+.vscode
+.idea
+tsconfig*.json
+jest.config.*
+.eslintrc*
